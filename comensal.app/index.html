@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Evaluación Proyecto Productivo</title>
+<style>
+body { font-family: Arial, sans-serif; background:#f7f7fa; margin:0; padding:0; color:#222; }
+.container { max-width:800px; margin:20px auto; background:#fff; border-radius:10px; padding:20px; box-shadow:0 4px 12px rgba(0,0,0,0.08);}
+h1 { text-align:center; margin-bottom:10px;}
+label { display:block; margin-top:10px; font-weight:600;}
+input, textarea { width:100%; padding:8px; border:1px solid #ccc; border-radius:5px;}
+button { margin-top:15px; padding:10px 16px; border:none; border-radius:8px; background:#2b6ef6; color:white; font-size:16px; cursor:pointer;}
+.note { font-size:13px; color:#555; margin-top:6px;}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Evaluación del Proyecto Productivo</h1>
+  <p class="note">Evalúa cada criterio del 0 al 6. Total máximo: 30. Aprobado: 20 o más.</p>
+
+  <label>Nombre del Proyecto</label>
+  <input id="projectName" type="text" />
+
+  <label>Ficha</label>
+  <input id="ficha" type="text" />
+
+  <label>Técnico</label>
+  <input id="tecnico" type="text" />
+
+  <label>Institución educativa</label>
+  <input id="institucion" type="text" />
+
+  <label>Municipio</label>
+  <input id="municipio" type="text" />
+
+  <label>Aprendices</label>
+  <input id="aprendices" type="text" />
+
+  <h3>Rúbrica</h3>
+  <label>Presentación del proyecto (0–6)</label>
+  <input id="presentacionProyecto" type="number" min="0" max="6" value="0" />
+
+  <label>Presentación personal (0–6)</label>
+  <input id="presentacionPersonal" type="number" min="0" max="6" value="0" />
+
+  <label>Modelo Canvas (0–6)</label>
+  <input id="modeloCanvas" type="number" min="0" max="6" value="0" />
+
+  <label>Viabilidad del proyecto (0–6)</label>
+  <input id="viabilidad" type="number" min="0" max="6" value="0" />
+
+  <label>Pitch (0–6)</label>
+  <input id="pitch" type="number" min="0" max="6" value="0" />
+
+  <label>Observaciones</label>
+  <textarea id="observaciones" rows="3"></textarea>
+
+  <button id="enviar">Enviar evaluación</button>
+  <p id="msg" class="note"></p>
+</div>
+
+<script>
+const SCRIPT_URL = "PASTE_YOUR_SCRIPT_URL_HERE"; // 👈 Pega aquí la URL del Apps Script
+
+document.getElementById("enviar").addEventListener("click", async () => {
+  const data = {
+    projectName: projectName.value,
+    ficha: ficha.value,
+    tecnico: tecnico.value,
+    institucion: institucion.value,
+    municipio: municipio.value,
+    aprendices: aprendices.value,
+    presentacionProyecto: presentacionProyecto.value,
+    presentacionPersonal: presentacionPersonal.value,
+    modeloCanvas: modeloCanvas.value,
+    viabilidad: viabilidad.value,
+    pitch: pitch.value,
+    observaciones: observaciones.value
+  };
+  document.getElementById("msg").innerText = "Enviando...";
+  try {
+    const res = await fetch(SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    });
+    document.getElementById("msg").innerText = "✅ Evaluación enviada correctamente.";
+    Object.keys(data).forEach(id => { if (document.getElementById(id)) document.getElementById(id).value = ""; });
+  } catch (err) {
+    document.getElementById("msg").innerText = "❌ Error al enviar. Intenta de nuevo.";
+  }
+});
+</script>
+</body>
+</html>
